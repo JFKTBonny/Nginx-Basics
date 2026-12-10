@@ -1,13 +1,14 @@
+const heroes = require('./heroes.json');
+
 exports.getDcHeroes = (req, res) => {
-  const { superhero } = req.body;
-  const heroes = require('./heroes.json');
-  let heroesMatch = heroes.filter((hero, index) => {
-    if (
-      hero.superhero.toLowerCase().includes(superhero.toLowerCase()) &&
-      hero.publisher == 'DC Comics'
-    ) {
-      return hero;
-    }
-  });
-  res.send(heroesMatch);
+  const superhero = (req.body && req.body.superhero) || req.query.superhero;
+  if (typeof superhero !== 'string' || !superhero.trim()) {
+    return res.status(400).json({ error: 'Send JSON like {"superhero":"bat"}' });
+  }
+  const term = superhero.toLowerCase();
+  res.json(
+    heroes.filter(
+      (hero) => hero.publisher === 'DC Comics' && hero.superhero.toLowerCase().includes(term)
+    )
+  );
 };

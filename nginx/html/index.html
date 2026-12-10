@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Nginx lab</title>
+<style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:3rem auto;padding:0 1rem;line-height:1.5}code{background:#eee;padding:.1rem .3rem;border-radius:3px}</style>
+</head>
+<body>
+<h1>The nginx reverse proxy is working</h1>
+<p>nginx served this page directly from <code>nginx/html/index.html</code>. Try these:</p>
+<ul>
+  <li><a href="/marvel/">/marvel/</a>: proxied to the Marvel API</li>
+  <li><a href="/dc/">/dc/</a>: proxied to the DC API</li>
+  <li><a href="/marvel/whoami">/marvel/whoami</a>: the request exactly as the backend received it</li>
+  <li><a href="/health">/health</a>: answered by nginx itself</li>
+</ul>
+<pre>curl -X POST localhost:8080/marvel/get-hero -H 'Content-Type: application/json' -d '{"superhero":"spider"}'</pre>
+</body>
+</html>

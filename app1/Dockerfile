@@ -1,14 +1,17 @@
-FROM node:10
+FROM node:22-alpine
 
-# Create app directory
 WORKDIR /usr/src/app
 
-# Install app dependencies
-# A wildcard is used to ensure both package.json AND package-lock.json are copied
-# where available (npm@5+)
+# Copy only the manifests first so the dependency layer is cached
+# until package*.json actually changes.
 COPY package*.json ./
+RUN npm ci --omit=dev
 
-RUN npm install
 COPY . .
+
+# Don't run as root inside the container.
+USER node
+
+ENV PORT=8191
 EXPOSE 8191
-CMD [ "node", "index.js" ]
+CMD ["node", "index.js"]
